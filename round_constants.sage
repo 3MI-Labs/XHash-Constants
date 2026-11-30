@@ -7,12 +7,12 @@ class ExampleClass:
         self.Fp = Fp
         self.m = m
         self.capacity = capacity
-        self.N = N+3
+        self.N = N+3+1        ### addisition of 3 is because of two steps in a round and addition of 1 is because of last MC step
     
     def _get_round_constants(self):
         bytes_per_int = math.ceil(len(bin(self.p)[2:]) / 8) + 1
         num_bytes = bytes_per_int * 3 * self.m * self.N
-        seed_string = f"XHash({self.p},{self.m},{self.capacity})"
+        seed_string = f"XHash12-Goldilocks({self.p},{self.m},{self.capacity})"    ### change XHash12-Goldilocks to XHash8-Goldilocks for XHash8 permutation
         byte_string = shake_256(bytes(seed_string, "ascii")).digest(num_bytes)
         round_constants = []
         for i in range(self.m * self.N):
