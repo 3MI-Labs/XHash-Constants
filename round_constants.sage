@@ -12,7 +12,7 @@ class ExampleClass:
     def _get_round_constants(self):
         bytes_per_int = math.ceil(len(bin(self.p)[2:]) / 8) + 1
         num_bytes = bytes_per_int * 3 * self.m * self.N
-        seed_string = f"XHash12-Goldilocks({self.p},{self.m},{self.capacity})"    ### change XHash12-Goldilocks to XHash8-Goldilocks for XHash8 permutation
+        seed_string = f"XHash12-Goldilocks({self.p},{self.m},{self.capacity})"    ### put XHash8-Goldilocks for XHash8 permutation, put XHash16-M31 for XHash16 permutation, put XHash24-M31 for XHash24 permutation
         byte_string = shake_256(bytes(seed_string, "ascii")).digest(num_bytes)
         round_constants = []
         for i in range(self.m * self.N):
@@ -25,14 +25,14 @@ if __name__ == "__main__":
     ### Goldilocks prime field
     p = 2^64 - 2^32 + 1        
     Fp = lambda x: x % p  # or GF(p)
-    m = 12
+    m = 12    #8
     capacity = 4
     N = 6  
 
     ### M31 prime field
     #p = 2^31-1  
     #Fp = lambda x: x % p  # Fp is the field of integers modulo p
-    #m = 24
+    #m = 24    #16
     #capacity = 8  
     #N = 6
 
